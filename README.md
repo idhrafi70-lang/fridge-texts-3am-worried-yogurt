@@ -6,9 +6,9 @@
 
 A program that writes the fridge's 3am text to its owner to `/output/entry.txt` for the make.fun bounty "The Fridge Texts at 3AM".
 
-The line (126 characters, one line):
+The line (136 characters, one line):
 
-> u up? 3:12am. 4th time you've opened me just to stare. the yogurt expired 9 days ago and even it's worried about you. so am i.
+> hey. 3:03am. i've watched you stare at the cheese for 4 minutes like it owes you money. eat it or close me, the milk is getting jealous.
 
 ## Run it
 

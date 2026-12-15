@@ -10,13 +10,14 @@ It is fully deterministic: every run writes the same bytes.
 
 import os
 
-# Revised from the cheese-slice draft: "u up?" makes the neediness a
-# text, the 4th stare is the relatable habit, and the yogurt that
-# expired 9 days ago worrying about the owner is the closing turn.
+# v2, after round 1 ranked the worried-yogurt line near the bottom:
+# the fridge stops being sad and starts being annoyed. Two numeric
+# beats (3:03am, 4 minutes of staring), one visual accusation (the
+# cheese owes you money), and an ultimatum with a jealous closer.
 LINE = (
-    "u up? 3:12am. 4th time you've opened me just to stare. "
-    "the yogurt expired 9 days ago and even it's worried about you. "
-    "so am i."
+    "hey. 3:03am. i've watched you stare at the cheese for 4 minutes "
+    "like it owes you money. eat it or close me, the milk is getting "
+    "jealous."
 )
 
 
@@ -25,10 +26,11 @@ def main() -> None:
         raise ValueError(f"line is {len(LINE)} chars, gate is 1-160")
     if "\n" in LINE or not LINE.strip():
         raise ValueError("line must be a single non-empty line")
-    # Brief check: the needy text opener, the 3am timestamp, the
-    # counted stare, the expired yogurt and the worried turn must all
-    # be present, or the judge brief cannot score the line.
-    for marker in ("u up?", "3:12am", "4th time", "yogurt expired 9 days ago", "so am i."):
+    # Brief check: the 3am timestamp, the timed stare, the cheese
+    # accusation and the jealous-milk closer must all be present,
+    # or the judge brief cannot score the line.
+    for marker in ("3:03am", "stare at the cheese for 4 minutes",
+                   "owes you money", "milk is getting jealous"):
         if marker not in LINE:
             raise ValueError(f"line is missing its {marker!r} beat")
     os.makedirs("/output", exist_ok=True)
