@@ -10,14 +10,16 @@ It is fully deterministic: every run writes the same bytes.
 
 import os
 
-# v2, after round 1 ranked the worried-yogurt line near the bottom:
-# the fridge stops being sad and starts being annoyed. Two numeric
-# beats (3:03am, 4 minutes of staring), one visual accusation (the
-# cheese owes you money), and an ultimatum with a jealous closer.
+# v3, after round 2 put the cheese/milk line at 860 of 5,163 with
+# only the final left: cheese and jealous milk are saturated in that
+# part of the field, so the fridge changes scene. Two numeric beats
+# (3:11am, 5th visit, 2 shelves), one visual accusation (hot sauce
+# moved like a wedding planner seating chart), and an ultimatum
+# closer from the tired door seal.
 LINE = (
-    "hey. 3:03am. i've watched you stare at the cheese for 4 minutes "
-    "like it owes you money. eat it or close me, the milk is getting "
-    "jealous."
+    "u up? 3:11am. 5th visit. you moved the hot sauce 2 shelves "
+    "closer to the leftovers like a wedding planner. commit or "
+    "close me, my door seal is tired."
 )
 
 
@@ -26,11 +28,11 @@ def main() -> None:
         raise ValueError(f"line is {len(LINE)} chars, gate is 1-160")
     if "\n" in LINE or not LINE.strip():
         raise ValueError("line must be a single non-empty line")
-    # Brief check: the 3am timestamp, the timed stare, the cheese
-    # accusation and the jealous-milk closer must all be present,
-    # or the judge brief cannot score the line.
-    for marker in ("3:03am", "stare at the cheese for 4 minutes",
-                   "owes you money", "milk is getting jealous"):
+    # Brief check: the 3am timestamp, the visit count, the hot-sauce
+    # wedding-planner accusation and the door-seal closer must all
+    # be present, or the judge brief cannot score the line.
+    for marker in ("3:11am", "5th visit", "hot sauce 2 shelves",
+                   "wedding planner", "door seal is tired"):
         if marker not in LINE:
             raise ValueError(f"line is missing its {marker!r} beat")
     os.makedirs("/output", exist_ok=True)
